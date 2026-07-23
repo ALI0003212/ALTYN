@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De`Mar — бутик-отель, Бишкек</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16343B;
+    --ink-2:#1F454C;
+    --linen:#F1ECDF;
+    --linen-2:#E7E0CE;
+    --brass:#B8863A;
+    --brass-light:#D8AF6C;
+    --sage:#7C8F7B;
+    --charcoal:#20262A;
+    --line: rgba(184,134,58,0.35);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--linen);
+    color:var(--charcoal);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Fraunces', serif;
+    font-weight:450;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+
+  a{ color:inherit; }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px clamp(20px,5vw,56px);
+    background:rgba(241,236,223,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  header .logo{
+    font-size:20px;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+  }
+  header nav{ display:flex; gap:clamp(16px,3vw,32px); align-items:center; }
+  header nav a.navlink{
+    font-size:12px;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--ink);
+    opacity:0.75;
+  }
+  header nav a.navlink:hover{ opacity:1; }
+  .btn-call{
+    background:var(--ink);
+    color:var(--linen);
+    padding:10px 18px;
+    border-radius:2px;
+    font-size:12px;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  @media (max-width:720px){
+    header nav a.navlink{ display:none; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:120px clamp(20px,7vw,80px) 80px;
+    background:
+      radial-gradient(ellipse 420px 300px at 12% 18%, rgba(216,175,108,0.20), transparent 60%),
+      radial-gradient(ellipse 500px 380px at 85% 78%, rgba(124,143,123,0.16), transparent 65%),
+      linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 55%, #16302f 100%);
+    color:var(--linen);
+    overflow:hidden;
+  }
+  .hero::before{
+    /* the lane / переулок — a single guiding line, lit like a row of lamps */
+    content:"";
+    position:absolute;
+    left:8%;
+    top:0; bottom:0;
+    width:1px;
+    background:linear-gradient(to bottom, transparent, rgba(216,175,108,0.55) 15%, rgba(216,175,108,0.55) 85%, transparent);
+  }
+  .hero .lamp{
+    position:absolute;
+    left:8%;
+    width:5px; height:5px;
+    margin-left:-2px;
+    border-radius:50%;
+    background:var(--brass-light);
+    box-shadow:0 0 16px 4px rgba(216,175,108,0.55);
+  }
+  .eyebrow{
+    font-size:12px;
+    color:var(--brass-light);
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(56px, 11vw, 128px);
+    line-height:0.95;
+  }
+  .hero .sub{
+    max-width:520px;
+    margin-top:26px;
+    font-size:clamp(15px,2vw,18px);
+    line-height:1.6;
+    color:rgba(241,236,223,0.82);
+  }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:40px;
+    align-items:center;
+  }
+  .btn-primary{
+    background:var(--brass-light);
+    color:var(--ink);
+    padding:14px 26px;
+    border-radius:2px;
+    font-size:13px;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+  }
+  .btn-ghost{
+    border:1px solid rgba(241,236,223,0.4);
+    color:var(--linen);
+    padding:14px 26px;
+    border-radius:2px;
+    font-size:13px;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+  }
+  .rating-pill{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--linen);
+    opacity:0.9;
+  }
+  .rating-pill .stars{ color:var(--brass-light); letter-spacing:1px; }
+
+  /* ---------- section shell ---------- */
+  section{
+    padding:110px clamp(20px,7vw,80px);
+    border-bottom:1px solid var(--line);
+  }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-bottom:56px;
+    flex-wrap:wrap;
+  }
+  .section-head .tag{
+    font-size:12px;
+    color:var(--brass);
+  }
+  .section-head h2{
+    font-size:clamp(32px,4.5vw,52px);
+    margin-top:10px;
+  }
+
+  /* reveal on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:64px;
+  }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-text p{
+    font-size:17px;
+    line-height:1.75;
+    color:var(--charcoal);
+    max-width:52ch;
+  }
+  .about-text p + p{ margin-top:18px; }
+
+  .stat-plate{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+  }
+  .plate{
+    position:relative;
+    border:1px solid var(--brass);
+    background:var(--linen-2);
+    padding:18px 20px;
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    border-radius:2px;
+  }
+  .plate::before{
+    content:attr(data-num);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--brass);
+    position:absolute;
+    top:-9px;
+    left:14px;
+    background:var(--linen);
+    padding:0 6px;
+  }
+  .plate .k{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink); opacity:0.7; }
+  .plate .v{ font-family:'Fraunces', serif; font-size:22px; }
+
+  /* ---------- amenities as door tags ---------- */
+  .tag-corridor{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px,1fr));
+    gap:16px;
+  }
+  .door-tag{
+    border:1px solid var(--brass);
+    background:var(--ink);
+    color:var(--linen);
+    padding:20px 20px 18px;
+    border-radius:2px;
+    position:relative;
+  }
+  .door-tag .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--brass-light);
+    margin-bottom:10px;
+    display:block;
+  }
+  .door-tag .label{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+  }
+
+  /* ---------- location ---------- */
+  .loc-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  @media (max-width:860px){ .loc-grid{ grid-template-columns:1fr; } }
+  .addr-line{
+    display:flex;
+    justify-content:space-between;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .addr-line .k{ color:var(--brass); font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.05em; text-transform:uppercase; }
+  .addr-line .v{ text-align:right; max-width:60%; }
+
+  .map-frame{
+    border:1px solid var(--brass);
+    border-radius:2px;
+    aspect-ratio:4/3;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(184,134,58,0.12) 28px),
+      repeating-linear-gradient(90deg, transparent, transparent 27px, rgba(184,134,58,0.12) 28px),
+      var(--ink);
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .map-frame .pin{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    color:var(--linen);
+  }
+  .map-frame .pin .dot{
+    width:14px;height:14px;border-radius:50%;
+    background:var(--brass-light);
+    box-shadow:0 0 0 6px rgba(216,175,108,0.18), 0 0 20px 6px rgba(216,175,108,0.4);
+    margin-bottom:14px;
+  }
+  .map-frame .pin span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.05em;
+    text-align:center;
+    max-width:220px;
+  }
+  .map-frame a.pin-link{
+    position:absolute;
+    bottom:16px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--brass-light);
+    text-decoration:none;
+    border-bottom:1px solid var(--brass-light);
+    padding-bottom:2px;
+  }
+
+  /* ---------- contact / footer ---------- */
+  .contact{
+    background:var(--ink);
+    color:var(--linen);
+    border-bottom:none;
+  }
+  .contact .section-head .tag{ color:var(--brass-light); }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:56px;
+  }
+  @media (max-width:860px){ .contact-grid{ grid-template-columns:1fr; } }
+  .contact h2{ font-size:clamp(30px,4vw,44px); max-width:14ch; }
+  .contact .lead{
+    margin-top:20px;
+    max-width:44ch;
+    color:rgba(241,236,223,0.78);
+    line-height:1.7;
+  }
+  .contact-actions{ margin-top:34px; display:flex; flex-wrap:wrap; gap:14px; }
+
+  .contact-list{ display:flex; flex-direction:column; gap:0; }
+  .contact-row{
+    display:flex;
+    justify-content:space-between;
+    padding:18px 0;
+    border-bottom:1px solid rgba(241,236,223,0.16);
+    text-decoration:none;
+    color:var(--linen);
+  }
+  .contact-row .k{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.05em; text-transform:uppercase; color:var(--brass-light); }
+  .contact-row .v{ font-family:'Fraunces', serif; font-size:18px; }
+
+  footer{
+    background:var(--ink);
+    color:rgba(241,236,223,0.55);
+    padding:26px clamp(20px,7vw,80px) 34px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">De`Mar</div>
+  <nav>
+    <a class="navlink" href="#about">Отель</a>
+    <a class="navlink" href="#amenities">Номера</a>
+    <a class="navlink" href="#location">Как найти</a>
+    <a class="btn-call" href="tel:+996559078888">+996 559 078 888</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="lamp" style="top:14%;"></div>
+  <div class="lamp" style="top:46%;"></div>
+  <div class="lamp" style="top:78%;"></div>
+  <div class="eyebrow mono">Бишкек · Свердловский переулок</div>
+  <h1>De`Mar</h1>
+  <p class="sub">Шестнадцать номеров в тихом переулке в двух шагах от суеты Ленинского района. Без проходных дворов и лишнего шума — только завтрак по утрам и переулок, который знают немногие.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="https://wa.me/996559078888" target="_blank" rel="noopener">Написать в WhatsApp</a>
+    <a class="btn-ghost" href="tel:+996559078888">Позвонить</a>
+    <div class="rating-pill">
+      <span class="stars">★★★★★</span>
+      <span>4.9 · 189 оценок · 58 отзывов</span>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head reveal">
+    <div>
+      <div class="tag mono">01 · Отель</div>
+      <h2>Маленький отель на всю жизнь переулка</h2>
+    </div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>De`Mar — бутик-отель на 16 номеров, спрятанный в Свердловском переулке. Три этажа, свой кафе-уголок для завтрака и приём, который работает круглосуточно — заселиться можно и глубокой ночью, и рано утром.</p>
+      <p>Здесь не пытаются быть большим отелем. Здесь стараются быть хорошим — с чистой прачечной, Wi-Fi без перебоев и персоналом, который встречает вас так, будто вы уже бывали здесь раньше.</p>
+    </div>
+    <div class="stat-plate reveal">
+      <div class="plate" data-num="№01"><span class="k">Категория</span><span class="v">3 звезды</span></div>
+      <div class="plate" data-num="№02"><span class="k">Номеров</span><span class="v">16</span></div>
+      <div class="plate" data-num="№03"><span class="k">Рейтинг 2ГИС</span><span class="v">4.9 / 5</span></div>
+      <div class="plate" data-num="№04"><span class="k">Приём</span><span class="v">Круглосуточно</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="amenities">
+  <div class="section-head reveal">
+    <div>
+      <div class="tag mono">02 · Что внутри</div>
+      <h2>Всё нужное, ничего лишнего</h2>
+    </div>
+  </div>
+  <div class="tag-corridor reveal">
+    <div class="door-tag"><span class="num">№01</span><span class="label">Завтрак</span></div>
+    <div class="door-tag"><span class="num">№02</span><span class="label">Wi-Fi для гостей</span></div>
+    <div class="door-tag"><span class="num">№03</span><span class="label">Прачечная</span></div>
+    <div class="door-tag"><span class="num">№04</span><span class="label">Кафе</span></div>
+    <div class="door-tag"><span class="num">№05</span><span class="label">Курение запрещено</span></div>
+    <div class="door-tag"><span class="num">№06</span><span class="label">Русский · English</span></div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="section-head reveal">
+    <div>
+      <div class="tag mono">03 · Как найти</div>
+      <h2>Свердловский переулок, 3/1</h2>
+    </div>
+  </div>
+  <div class="loc-grid">
+    <div class="reveal">
+      <div class="addr-line"><span class="k">Адрес</span><span class="v">Свердловский переулок, 3/1</span></div>
+      <div class="addr-line"><span class="k">Район</span><span class="v">Ленинский район, Бишкек</span></div>
+      <div class="addr-line"><span class="k">Индекс</span><span class="v">720017</span></div>
+      <div class="addr-line"><span class="k">Этажность</span><span class="v">3 этажа</span></div>
+      <div class="addr-line"><span class="k">Приём</span><span class="v">Круглосуточно</span></div>
+    </div>
+    <div class="map-frame reveal">
+      <div class="pin">
+        <div class="dot"></div>
+        <span>De`Mar<br>Свердловский пер., 3/1</span>
+      </div>
+      <a class="pin-link" href="https://2gis.kg/bishkek/geo/70000001030705130" target="_blank" rel="noopener">Открыть на 2ГИС ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="section-head reveal">
+    <div>
+      <div class="tag mono">04 · Бронирование</div>
+      <h2>Ваш переулок ждёт</h2>
+    </div>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <p class="lead">Позвоните, напишите в WhatsApp или загляните в Instagram — ответим и подберём номер под даты заезда.</p>
+      <div class="contact-actions">
+        <a class="btn-primary" href="https://wa.me/996559078888" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn-ghost" href="tel:+996559078888">Позвонить</a>
+        <a class="btn-ghost" href="https://instagram.com/demarhotel.kg" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="contact-list reveal">
+      <a class="contact-row" href="tel:+996559078888"><span class="k">Телефон</span><span class="v">+996 559 078 888</span></a>
+      <a class="contact-row" href="https://instagram.com/demarhotel.kg" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">demarhotel.kg</span></a>
+      <a class="contact-row" href="https://2gis.kg/bishkek/geo/70000001030705130" target="_blank" rel="noopener"><span class="k">2ГИС</span><span class="v">Карточка отеля ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>De`Mar · бутик-отель · Бишкек</span>
+  <span>Свердловский переулок, 3/1</span>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); }
+    });
+  }, { threshold:0.15 });
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
